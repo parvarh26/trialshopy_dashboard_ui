@@ -1,0 +1,144 @@
+import { useState } from 'react';
+import { Search, ArrowUpDown, Filter, Plus } from 'lucide-react';
+import './ProjectsGrid.css';
+import ProjectCard from './ProjectCard';
+
+const PROJECTS = [
+    {
+        id: 1,
+        title: 'Project Doughnut Dungeon',
+        status: 'COMPLETED' as const,
+        client: 'Monsters, Inc',
+        founderType: 'Solo / dual founder',
+        progress: 100,
+        started: '31 January 2026',
+        deadline: '28 February 2026',
+        tasks: 56
+    },
+    {
+        id: 2,
+        title: 'Project Doughnut Dungeon',
+        status: 'INACTIVE' as const,
+        client: 'Monsters, Inc',
+        budget: 56789.00,
+        progress: 76,
+        started: '31 January 2026',
+        deadline: '28 February 2026',
+        tasks: 112
+    },
+    {
+        id: 3,
+        title: 'Project Doughnut Dungeon',
+        status: 'ONGOING' as const,
+        client: 'Monsters, Inc',
+        budget: 56789.00,
+        progress: 45,
+        started: '31 January 2026',
+        deadline: '28 February 2026',
+        tasks: 56
+    },
+    {
+        id: 4,
+        title: 'Project Doughnut Dungeon',
+        status: 'COMPLETED' as const,
+        client: 'Monsters, Inc',
+        founderType: 'Solo / dual founder',
+        progress: 100,
+        started: '31 January 2026',
+        deadline: '28 February 2026',
+        tasks: 56
+    },
+    {
+        id: 5,
+        title: 'Project Doughnut Dungeon',
+        status: 'CANCELLED' as const,
+        client: 'Monsters, Inc',
+        budget: 56789.00,
+        progress: 40,
+        started: '31 January 2026',
+        deadline: '28 February 2026',
+        tasks: 112
+    },
+    {
+        id: 6,
+        title: 'Project Doughnut Dungeon',
+        status: 'ONGOING' as const,
+        client: 'Monsters, Inc',
+        budget: 56789.00,
+        progress: 82,
+        started: '31 January 2026',
+        deadline: '28 February 2026',
+        tasks: 56
+    }
+];
+
+const ProjectsGrid = () => {
+    const [activeTab, setActiveTab] = useState('All');
+
+    const filteredProjects = PROJECTS.filter(project => {
+        if (activeTab === 'All') return true;
+        if (activeTab === 'Ongoing') return project.status === 'ONGOING';
+        if (activeTab === 'Cancelled') return project.status === 'CANCELLED';
+        if (activeTab === 'Finished') return project.status === 'COMPLETED';
+        if (activeTab === 'Postponed') return project.status === 'INACTIVE'; // Map inactive to Postponed for the demo
+        return true;
+    });
+
+    const getTabCount = (tabName: string) => {
+        if (tabName === 'All') return PROJECTS.length;
+        if (tabName === 'Ongoing') return PROJECTS.filter(p => p.status === 'ONGOING').length;
+        if (tabName === 'Cancelled') return PROJECTS.filter(p => p.status === 'CANCELLED').length;
+        if (tabName === 'Finished') return PROJECTS.filter(p => p.status === 'COMPLETED').length;
+        if (tabName === 'Postponed') return PROJECTS.filter(p => p.status === 'INACTIVE').length;
+        return 0;
+    };
+
+    const tabs = ['All', 'Ongoing', 'Cancelled', 'Finished', 'Postponed'];
+
+    return (
+        <div className="projects-section">
+            <div className="controls-bar">
+                <div className="tabs">
+                    {tabs.map(tab => (
+                        <button
+                            key={tab}
+                            className={`tab ${activeTab === tab ? 'active' : ''}`}
+                            onClick={() => setActiveTab(tab)}
+                        >
+                            {tab} <span className="badge">({getTabCount(tab)})</span>
+                        </button>
+                    ))}
+                </div>
+
+                <div className="actions">
+                    <div className="search-box">
+                        <span className="search-icon"><Search size={16} /></span>
+                        <input type="text" placeholder="Search client..." />
+                    </div>
+                    <button className="action-btn">
+                        <span className="icon"><ArrowUpDown size={14} /></span> Sort
+                    </button>
+                    <button className="action-btn">
+                        <span className="icon"><Filter size={14} /></span> Filter
+                    </button>
+                    <button className="add-btn">
+                        <Plus size={16} className="add-icon" /> Add new project
+                    </button>
+                </div>
+            </div>
+
+            <div className="grid-container">
+                {filteredProjects.map(project => (
+                    <ProjectCard key={project.id} {...project} />
+                ))}
+                {filteredProjects.length === 0 && (
+                    <div style={{ padding: '40px', color: 'var(--text-secondary)', gridColumn: '1 / -1', textAlign: 'center' }}>
+                        No projects found for this category.
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+};
+
+export default ProjectsGrid;
