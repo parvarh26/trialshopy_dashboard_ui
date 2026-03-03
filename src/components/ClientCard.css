@@ -143,3 +143,89 @@
 .contact-icon {
     color: var(--text-secondary);
 }
+
+/* More Options Dropdown */
+.client-more-menu-wrapper {
+    position: relative;
+    display: flex;
+}
+
+.more-options {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s;
+}
+
+.client-more-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 140px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+}
+
+[data-theme="dark"] .client-more-dropdown {
+    background: #1e293b;
+}
+
+.client-dropdown-item {
+    background: transparent;
+    border: none;
+    padding: 8px 16px;
+    text-align: left;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.client-dropdown-item:hover {
+    background: #FEC365;
+    color: #92400e;
+}
+
+[data-theme="dark"] .client-dropdown-item:hover {
+    background: #334155;
+}
+
+/* Red Delete Option */
+.client-dropdown-item.delete-option {
+    color: #ef4444;
+    /* Red color */
+}
+
+.client-dropdown-item.delete-option:hover {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+[data-theme="dark"] .client-dropdown-item.delete-option:hover {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+/* Mail Link Interaction */
+.mail-link {
+    text-decoration: none;
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+.mail-link:hover {
+    color: var(--accent-orange);
+}
+
+.mail-link:hover .contact-icon {
+    color: var(--accent-orange);
+}

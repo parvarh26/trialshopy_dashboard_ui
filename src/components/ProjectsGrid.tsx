@@ -1,4 +1,6 @@
-import { useState } from 'react';
+"use client";
+
+import { useState, useRef, useEffect } from 'react';
 import { Search, ArrowUpDown, Filter, Plus } from 'lucide-react';
 import './ProjectsGrid.css';
 import ProjectCard from './ProjectCard';
@@ -74,14 +76,34 @@ const PROJECTS = [
 
 const ProjectsGrid = () => {
     const [activeTab, setActiveTab] = useState('All');
+    const [searchQuery, setSearchQuery] = useState('');
+    const [isAddDropdownOpen, setIsAddDropdownOpen] = useState(false);
+
+    // Set up click outside for Add new project dropdown
+    const addDropdownRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (addDropdownRef.current && !addDropdownRef.current.contains(event.target as Node)) {
+                setIsAddDropdownOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
 
     const filteredProjects = PROJECTS.filter(project => {
-        if (activeTab === 'All') return true;
-        if (activeTab === 'Ongoing') return project.status === 'ONGOING';
-        if (activeTab === 'Cancelled') return project.status === 'CANCELLED';
-        if (activeTab === 'Finished') return project.status === 'COMPLETED';
-        if (activeTab === 'Postponed') return project.status === 'INACTIVE'; // Map inactive to Postponed for the demo
-        return true;
+        // Tab filtering
+        let tabMatch = true;
+        if (activeTab === 'Ongoing') tabMatch = project.status === 'ONGOING';
+        if (activeTab === 'Cancelled') tabMatch = project.status === 'CANCELLED';
+        if (activeTab === 'Finished') tabMatch = project.status === 'COMPLETED';
+        if (activeTab === 'Postponed') tabMatch = project.status === 'INACTIVE';
+
+        // Search filtering
+        const searchMatch = project.client.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            project.title.toLowerCase().includes(searchQuery.toLowerCase());
+
+        return tabMatch && searchMatch;
     });
 
     const getTabCount = (tabName: string) => {
@@ -113,17 +135,31 @@ const ProjectsGrid = () => {
                 <div className="actions">
                     <div className="search-box">
                         <span className="search-icon"><Search size={16} /></span>
-                        <input type="text" placeholder="Search client..." />
+                        <input
+                            type="text"
+                            placeholder="Search client..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                        />
                     </div>
-                    <button className="action-btn">
+                    <button className="action-btn" onClick={() => alert('Sort function triggered!')}>
                         <span className="icon"><ArrowUpDown size={14} /></span> Sort
                     </button>
-                    <button className="action-btn">
+                    <button className="action-btn" onClick={() => alert('Filter function triggered!')}>
                         <span className="icon"><Filter size={14} /></span> Filter
                     </button>
-                    <button className="add-btn">
-                        <Plus size={16} className="add-icon" /> Add new project
-                    </button>
+                    <div style={{ position: 'relative' }} ref={addDropdownRef}>
+                        <button className="add-btn" onClick={() => setIsAddDropdownOpen(!isAddDropdownOpen)}>
+                            <Plus size={16} className="add-icon" /> Add new project
+                        </button>
+                        {isAddDropdownOpen && (
+                            <div className="card-dropdown" style={{ width: '200px' }}>
+                                <button className="dropdown-item" onClick={() => setIsAddDropdownOpen(false)}>New Blank Project</button>
+                                <button className="dropdown-item" onClick={() => setIsAddDropdownOpen(false)}>From Template</button>
+                                <button className="dropdown-item" onClick={() => setIsAddDropdownOpen(false)}>Import from CSV</button>
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
 
@@ -133,7 +169,7 @@ const ProjectsGrid = () => {
                 ))}
                 {filteredProjects.length === 0 && (
                     <div style={{ padding: '40px', color: 'var(--text-secondary)', gridColumn: '1 / -1', textAlign: 'center' }}>
-                        No projects found for this category.
+                        No projects found matching your criteria.
                     </div>
                 )}
             </div>

@@ -1,0 +1,177 @@
+/* Added to end of file */
+
+/* Performance Tab */
+.card-title-perf {
+    margin: 0 0 32px 0;
+    color: var(--profile-text);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.performance-card {
+    padding-bottom: 32px;
+}
+
+.metric-item {
+    margin-bottom: 24px;
+}
+
+.metric-item:last-child {
+    margin-bottom: 0;
+}
+
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.metric-label {
+    color: var(--profile-text-muted);
+}
+
+.metric-value {
+    color: var(--profile-text);
+    font-weight: 600;
+}
+
+.metric-bar-bg {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+[data-theme="dark"] .metric-bar-bg {
+    background: #334155;
+}
+
+[data-theme="yellow"] .metric-bar-bg {
+    background: #fef08a;
+}
+
+.metric-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease-in-out;
+}
+
+/* Summary Grid */
+.summary-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.summary-stat-box {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+[data-theme="dark"] .summary-stat-box {
+    background: #0f172a;
+}
+
+[data-theme="yellow"] .summary-stat-box {
+    background: #fffbf0;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--profile-text);
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--profile-text-muted);
+}
+
+/* Recent Activity Timeline */
+.recent-activity-card {
+    padding-bottom: 32px;
+}
+
+.activity-timeline {
+    position: relative;
+    padding-left: 20px;
+}
+
+.activity-timeline::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 32px;
+    bottom: 32px;
+    width: 2px;
+    background-color: var(--profile-border);
+}
+
+.activity-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+}
+
+.activity-item:last-child {
+    margin-bottom: 0;
+}
+
+.activity-icon-container {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #f1f5f9;
+    color: var(--profile-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 4px var(--profile-bg);
+}
+
+[data-theme="dark"] .activity-icon-container {
+    background-color: #334155;
+}
+
+[data-theme="yellow"] .activity-icon-container {
+    background-color: #fffbf0;
+    color: #92400e;
+}
+
+.activity-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 4px;
+}
+
+.activity-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--profile-text);
+}
+
+.activity-desc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--profile-text-muted);
+}
+
+.activity-time {
+    font-size: 12px;
+    color: var(--profile-text-muted);
+    opacity: 0.8;
+}

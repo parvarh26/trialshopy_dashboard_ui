@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, useRef, useEffect } from 'react';
 import { MoreHorizontal, User, Briefcase, Coins } from 'lucide-react';
 import './ProjectCard.css';
 
@@ -24,6 +27,19 @@ const ProjectCard = ({
     deadline,
     tasks
 }: ProjectCardProps) => {
+    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const dropdownRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+                setIsDropdownOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+
     const getStatusColor = () => {
         switch (status) {
             case 'COMPLETED': return 'status-completed';
@@ -38,7 +54,21 @@ const ProjectCard = ({
         <div className="project-card">
             <div className="card-header">
                 <h3 className="card-title">{title}</h3>
-                <button className="more-options"><MoreHorizontal size={20} /></button>
+                <div className="more-options-container" ref={dropdownRef}>
+                    <button
+                        className="more-options"
+                        onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                    >
+                        <MoreHorizontal size={20} />
+                    </button>
+                    {isDropdownOpen && (
+                        <div className="card-dropdown">
+                            <button className="dropdown-item" onClick={() => { console.log('View Details', title); setIsDropdownOpen(false); }}>View Details</button>
+                            <button className="dropdown-item" onClick={() => { console.log('Edit Project', title); setIsDropdownOpen(false); }}>Edit Project</button>
+                            <button className="dropdown-item" onClick={() => { console.log('Manage Tasks', title); setIsDropdownOpen(false); }}>Manage Tasks</button>
+                        </div>
+                    )}
+                </div>
             </div>
 
             <div className={`status-badge ${getStatusColor()}`}>

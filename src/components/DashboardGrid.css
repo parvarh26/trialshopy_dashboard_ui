@@ -1,0 +1,353 @@
+.dashboard-container {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background-color: var(--background);
+    min-height: calc(100vh - 84px);
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+[data-theme="dark"] .stat-card {
+    background: #1e293b;
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.stat-title {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.stat-icon-wrapper {
+    color: #60a5fa;
+    /* Light blue accent */
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2D3748;
+    margin-bottom: 8px;
+    line-height: 1;
+}
+
+[data-theme="dark"] .stat-value {
+    color: white;
+}
+
+.stat-trend {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.stat-trend.green {
+    color: #10b981;
+}
+
+.stat-trend.red {
+    color: #ef4444;
+}
+
+.stat-trend.gray {
+    color: var(--text-secondary);
+}
+
+.stat-trend.link {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Widgets Grid */
+.widgets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.dashboard-widget {
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+}
+
+.widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.widget-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.widget-title svg {
+    color: var(--text-secondary);
+}
+
+.view-all-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.view-all-btn:hover {
+    color: var(--text-primary);
+}
+
+.widget-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Pipeline Cards */
+.pipeline-card,
+.task-mini-card,
+.project-mini-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+[data-theme="dark"] .pipeline-card,
+[data-theme="dark"] .task-mini-card,
+[data-theme="dark"] .project-mini-card {
+    background: #1e293b;
+}
+
+.pipeline-logo-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.pipeline-logo-placeholder {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #ef4444;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.pipeline-info h4 {
+    margin: 0 0 2px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.pipeline-info p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Shared Progress Bar */
+.progress-section {
+    width: 100%;
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.progress-bar-bg {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+}
+
+[data-theme="dark"] .progress-bar-bg {
+    background: #334155;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: #1e3a8a;
+    /* Navy blue */
+    border-radius: 3px 0 0 3px;
+}
+
+.progress-bar-bg::after {
+    content: '';
+    flex: 1;
+    background: #FEC365;
+}
+
+/* Tasks Mini Card */
+.task-mini-card h4 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.task-mini-card p {
+    margin: 0 0 16px 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.task-mini-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-badges {
+    display: flex;
+    gap: 8px;
+}
+
+.badge-priority,
+.badge-status {
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid currentColor;
+}
+
+.badge-priority.high {
+    color: #ef4444;
+    background: transparent;
+}
+
+.badge-status.in-progress {
+    color: #3b82f6;
+    background: #eff6ff;
+    border-color: transparent;
+}
+
+[data-theme="dark"] .badge-status.in-progress {
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.task-date,
+.project-mini-date {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Project Mini Card */
+.project-mini-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.project-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.project-logo-small {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ef4444;
+}
+
+/* Adjust colors for demo */
+.project-mini-card:nth-child(2) .project-logo-small {
+    background: #3b82f6;
+}
+
+.project-mini-card:nth-child(3) .project-logo-small {
+    background: #10b981;
+}
+
+.project-title-row h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.project-mini-status {
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid currentColor;
+}
+
+.project-mini-status.in-progress {
+    color: #3b82f6;
+    background: #eff6ff;
+    border-color: transparent;
+}
+
+.project-mini-status.planning {
+    color: #f59e0b;
+    background: #fffbeb;
+    border-color: transparent;
+}
+
+.project-mini-status.review {
+    color: #f59e0b;
+    background: #fffcf0;
+    border-color: transparent;
+}
+
+.project-company {
+    margin: 0 0 16px 28px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.project-mini-date {
+    margin-top: 12px;
+}

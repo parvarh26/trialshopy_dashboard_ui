@@ -1,0 +1,219 @@
+.notifications-page {
+    padding: 32px;
+    background-color: var(--background);
+    min-height: calc(100vh - 84px);
+    /* Fallback */
+}
+
+.notifications-header {
+    margin-bottom: 32px;
+}
+
+.notifications-content {
+    background: transparent;
+}
+
+.notif-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.notif-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.notif-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.notif-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.notif-action-btn:hover {
+    background: #f8fafc;
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .notif-action-btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .notif-action-btn:hover {
+    background: #334155;
+    color: white;
+}
+
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.notification-card {
+    display: flex;
+    gap: 20px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+[data-theme="dark"] .notification-card {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+.notification-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.notification-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.notification-icon-wrapper.alert {
+    background: #fef2f2;
+}
+
+.notif-icon-alert {
+    color: #ef4444;
+}
+
+.notification-icon-wrapper.warning {
+    background: #fffbeb;
+}
+
+.notif-icon-warning {
+    color: #f59e0b;
+}
+
+.notification-icon-wrapper.info {
+    background: #eff6ff;
+}
+
+.notif-icon-info {
+    color: #3b82f6;
+}
+
+.notification-icon-wrapper.success {
+    background: #f0fdf4;
+}
+
+.notif-icon-success {
+    color: #10b981;
+}
+
+[data-theme="dark"] .notification-icon-wrapper.alert {
+    background: rgba(239, 68, 68, 0.15);
+}
+
+[data-theme="dark"] .notification-icon-wrapper.warning {
+    background: rgba(245, 158, 11, 0.15);
+}
+
+[data-theme="dark"] .notification-icon-wrapper.info {
+    background: rgba(59, 130, 246, 0.15);
+}
+
+[data-theme="dark"] .notification-icon-wrapper.success {
+    background: rgba(16, 185, 129, 0.15);
+}
+
+
+.notification-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.notification-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+}
+
+.notification-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.notification-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.notification-time {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.notif-more-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notif-more-btn:hover {
+    color: var(--text-primary);
+}
+
+.notification-desc {
+    margin: 0 0 16px 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.view-details-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: color 0.2s;
+}
+
+.view-details-btn:hover {
+    color: var(--accent-orange);
+}
